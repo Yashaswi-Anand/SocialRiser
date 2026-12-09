@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -28,6 +29,10 @@ export function AuditForm() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Guard against a second submit from Enter or a fast double-tap while the
+    // first request is still in flight; the button's disabled state alone does
+    // not stop a keyboard submit.
+    if (mutation.isPending) return;
     const parsed = auditRequestSchema.safeParse(values);
     if (!parsed.success) {
       const next: Partial<Record<Field, string>> = {};
@@ -66,9 +71,12 @@ export function AuditForm() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:py-20 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-brand">Free audit</p>
-          <h2 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">Get Your Free Business Audit</h2>
+          <h2 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">
+            Is Your Business Ready to Grow Online?
+          </h2>
           <p className="mt-4 max-w-md text-lg text-muted-foreground">
-            Share shop name, city, mobile – report on WhatsApp.
+            Discover opportunities to improve your website, Google visibility and online customer reach. Get a
+            personalised initial business audit from SocialRiser.
           </p>
           <ul className="mt-6 space-y-3 font-medium">
             {["What is working on your Google presence", "What is missing or incorrect", "What to fix first"].map((t) => (
@@ -119,7 +127,11 @@ export function AuditForm() {
                         placeholder={f.placeholder}
                         maxLength={f.name === "mobile" ? 20 : f.name === "city" ? 60 : 100}
                         value={values[f.name]}
-                        onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
+                        onChange={(e) => {
+                          setValues((v) => ({ ...v, [f.name]: e.target.value }));
+                          // Clear this field's error as soon as the visitor starts correcting it.
+                          if (error) setErrors((prev) => ({ ...prev, [f.name]: undefined }));
+                        }}
                         aria-invalid={error ? true : undefined}
                         aria-describedby={error ? `audit-${f.name}-error` : undefined}
                         className="mt-1.5 block min-h-12 w-full rounded-xl border border-input bg-background px-4 text-base placeholder:text-muted-foreground/70 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive"
@@ -143,10 +155,14 @@ export function AuditForm() {
                 </p>
               ) : null}
               <button type="submit" disabled={mutation.isPending} className={`${btnPrimary} mt-6 w-full disabled:opacity-70`}>
-                {mutation.isPending ? "Sending…" : "Get My Free Audit"}
+                {mutation.isPending ? "Sending…" : "Get My Free Business Audit"}
               </button>
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                We only use your number to send the audit report.
+                We only use your details to prepare and send your audit. We never share them with anyone else. See our{" "}
+                <Link to="/privacy" className="underline underline-offset-2">
+                  Privacy Policy
+                </Link>
+                .
               </p>
             </form>
           )}

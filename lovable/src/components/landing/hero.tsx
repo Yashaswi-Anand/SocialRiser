@@ -84,9 +84,6 @@ function DeviceMock() {
           <p className="mt-1 text-[0.65rem] font-medium text-muted-foreground">Sample message</p>
         </div>
       </div>
-      <p className="mt-3 text-center text-xs text-muted-foreground">
-        Illustrative mockup. The rating and enquiry are examples, not client results.
-      </p>
     </div>
   );
 }
@@ -103,12 +100,12 @@ export function Hero() {
             Turn Your Local Business Into a <span className="text-brand">Digital Brand.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Build a professional online presence, get discovered on Google, and connect with more customers through
-            smart digital solutions.
+            Get a professional website, improve your Google presence, and make it easier for nearby customers to
+            discover and contact your business.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/" hash="audit" className={btnPrimary}>
-              Get Your Free Business Audit
+              Get Free Business Audit
               <ArrowRight className="size-5" aria-hidden="true" />
             </Link>
             <Link to="/" hash="services" className={btnOutline}>

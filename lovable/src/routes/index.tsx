@@ -4,7 +4,9 @@ import { AuditForm } from "@/components/landing/audit-form";
 import { Faq, FinalCta } from "@/components/landing/faq";
 import { Hero } from "@/components/landing/hero";
 import { FloatingWhatsApp, Footer, Header, MobileActionBar } from "@/components/landing/layout";
-import { Industries, Pricing, Problems, Process, Services, WhyUs, Work } from "@/components/landing/sections";
+// `Pricing` and `DemoConcepts` still exist in sections.tsx but are intentionally
+// not rendered on the homepage.
+import { Industries, IndustrySolutions, Problems, Process, Services, WhyUs, Work } from "@/components/landing/sections";
 
 const title = "SocialRiser — Digital Growth Partner for Local Businesses";
 const description =
@@ -41,12 +43,13 @@ function Index() {
         <Industries />
         <Problems />
         <Services />
-        <WhyUs />
+        <IndustrySolutions />
         <Process />
         <Work />
-        <Pricing />
-        <Faq />
+        <WhyUs />
+        {/* Testimonials would sit here once genuine client quotes exist. */}
         <AuditForm />
+        <Faq />
         <FinalCta />
       </main>
       <Footer />

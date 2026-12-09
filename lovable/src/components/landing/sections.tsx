@@ -4,12 +4,17 @@ import {
   Check,
   ExternalLink,
   Globe,
+  GraduationCap,
   Handshake,
   Headset,
   type LucideIcon,
   MapPin,
   Megaphone,
   Puzzle,
+  Scissors,
+  Stethoscope,
+  Store,
+  UtensilsCrossed,
   Wallet,
   Workflow,
   XCircle,
@@ -46,7 +51,7 @@ export function Industries() {
       <div className={wrap}>
         <SectionHeading
           eyebrow="Industries"
-          title="Built for Businesses Like Yours"
+          title="Helping Businesses Across Industries"
           sub="We work with local businesses of every kind and shape the solution around how your customers find you."
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -84,12 +89,10 @@ export function Industries() {
 }
 
 const problems = [
-  "Customers can't find your business on Google or Maps",
-  "No website, or one that looks outdated on mobile",
-  "Your Google Business Profile is incomplete or unclaimed",
-  "Very few reviews, and nobody replies to them",
-  "No simple way for customers to enquire, book or order online",
-  "Enquiries get missed when you are busy at the counter",
+  "Customers cannot find your business on Google or Maps",
+  "Your business does not have a professional website",
+  "Customers cannot easily view your products or enquire online",
+  "Online enquiries are missed while you are busy at the counter",
 ];
 
 export function Problems() {
@@ -121,11 +124,31 @@ export function Problems() {
   );
 }
 
-const services: { icon: LucideIcon; name: string; outcome: string }[] = [
-  { icon: Globe, name: "Website & App Development", outcome: "Customers can see what you offer and book or order online." },
-  { icon: MapPin, name: "Google & Local SEO", outcome: "Nearby customers can find you on Google and call or get directions." },
-  { icon: Megaphone, name: "Digital Marketing", outcome: "People in your area hear about you and send enquiries." },
-  { icon: Workflow, name: "Business Automation", outcome: "Every WhatsApp enquiry gets a quick reply and a follow-up." },
+const services: { icon: LucideIcon; name: string; outcome: string; items: string[] }[] = [
+  {
+    icon: Globe,
+    name: "Website & App Development",
+    outcome: "Customers can see what you offer and book or order online.",
+    items: ["Business websites", "E-commerce websites", "Mobile applications", "Custom web applications"],
+  },
+  {
+    icon: MapPin,
+    name: "Google & Local SEO",
+    outcome: "Nearby customers can find you on Google and call or get directions.",
+    items: ["Google Business Profile", "Local SEO", "Google Maps visibility", "Review management"],
+  },
+  {
+    icon: Megaphone,
+    name: "Digital Marketing",
+    outcome: "People in your area hear about you and send enquiries.",
+    items: ["Instagram & Facebook ads", "Google Ads", "Social media management", "Marketing campaigns"],
+  },
+  {
+    icon: Workflow,
+    name: "Business Automation",
+    outcome: "Every WhatsApp enquiry gets a quick reply and a follow-up.",
+    items: ["CRM solutions", "Inventory management", "Billing solutions", "WhatsApp automation"],
+  },
 ];
 
 export function Services() {
@@ -134,17 +157,25 @@ export function Services() {
       <div className={wrap}>
         <SectionHeading
           eyebrow="Services"
-          title="Built to Bring You Calls, Bookings and Orders"
+          title="Everything Your Business Needs to Grow Online"
           sub="Four services, one team. Each one is there to help more customers reach you."
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
-            <li key={s.name} className={cn(card, "p-6 transition-shadow hover:shadow-card")}>
+            <li key={s.name} className={cn(card, "flex flex-col p-6 transition-shadow hover:shadow-card")}>
               <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-brand">
                 <s.icon className="size-6" aria-hidden="true" />
               </span>
               <h3 className="mt-5 text-lg font-bold leading-snug">{s.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{s.outcome}</p>
+              <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
+                {s.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
@@ -154,10 +185,10 @@ export function Services() {
 }
 
 const reasons: { icon: LucideIcon; name: string; text: string }[] = [
-  { icon: Handshake, name: "One Digital Partner", text: "Website, Google, marketing and automation from a single team. No juggling vendors." },
-  { icon: Wallet, name: "Affordable Solutions", text: "Clear one-time setup prices made for small business budgets." },
-  { icon: Puzzle, name: "Built Around Your Needs", text: "We start with your business and customers, then choose what to build." },
-  { icon: Headset, name: "Ongoing Support", text: "We stay available after launch for updates, questions and improvements." },
+  { icon: Handshake, name: "One Digital Partner", text: "Website, marketing and technology solutions under one roof." },
+  { icon: Puzzle, name: "Solutions for Your Business", text: "Custom solutions based on what your business actually needs." },
+  { icon: Wallet, name: "Affordable & Transparent", text: "Clear scope and transparent project pricing, agreed up front." },
+  { icon: Headset, name: "Ongoing Support", text: "Assistance even after your website goes live." },
 ];
 
 export function WhyUs() {
@@ -166,7 +197,7 @@ export function WhyUs() {
       <div className={wrap}>
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-secondary-foreground/70">Why SocialRiser</p>
-          <h2 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">A Partner That Understands Local Business</h2>
+          <h2 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">More Than a Website Development Company</h2>
         </div>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
@@ -185,10 +216,10 @@ export function WhyUs() {
 }
 
 const steps = [
-  { title: "Tell Us About Your Business", text: "Share your business details and goals. We run a free audit of your online presence." },
-  { title: "Get Your Growth Strategy", text: "We explain what is missing and suggest a clear plan that fits your budget." },
-  { title: "Build & Launch Your Solution", text: "We build your website, set up Google and get everything live." },
-  { title: "Grow & Improve", text: "We keep improving with updates, content and support as your business grows." },
+  { title: "Understand Your Business", text: "We understand your business, goals and requirements." },
+  { title: "Plan Your Digital Strategy", text: "We recommend the right digital solutions for you." },
+  { title: "Build & Launch", text: "We develop and launch your digital presence." },
+  { title: "Support & Improve", text: "We help maintain and improve your digital presence." },
 ];
 
 function StepNumber({ n }: { n: number }) {
@@ -203,7 +234,11 @@ export function Process() {
   return (
     <section id="process">
       <div className={wrap}>
-        <SectionHeading eyebrow="Process" title="How It Works" sub="Four simple steps from first conversation to steady growth." />
+        <SectionHeading
+          eyebrow="Process"
+          title="Your Business Growth, Made Simple"
+          sub="Four simple steps from first conversation to steady growth."
+        />
         {/* Phones: tap a step to open it. */}
         <Accordion type="single" collapsible defaultValue="step-0" className="mt-8 space-y-3 md:hidden">
           {steps.map((s, i) => (
@@ -239,9 +274,34 @@ const demos = [
   { name: "Salon Website", site: "Glow Studio", line: "Services and prices", cta: "Book a slot", color: "bg-chart-4" },
 ];
 
-const clientWork = [
-  { name: "Adiyash Fitness", category: "Fitness / Gym website", url: "https://www.adiyashfitness.in/", image: adiyashFitness },
-  { name: "Modern Ladies Parlour", category: "Ladies parlour / Salon website", url: "https://www.modernladiesparlor.in/", image: modernLadiesParlour },
+/**
+ * Real client projects — never replace these with sample data.
+ *
+ * `description` and `features` render only when filled in. They are left empty
+ * because the actual scope of each project is not recorded anywhere in this
+ * repo, and inventing it would put fictional claims on a live client page.
+ * Fill them in with the real details and they appear automatically.
+ */
+const clientWork: {
+  name: string;
+  category: string;
+  url: string;
+  image: string;
+  description?: string;
+  features?: string[];
+}[] = [
+  {
+    name: "Adiyash Fitness",
+    category: "Fitness / Gym website",
+    url: "https://www.adiyashfitness.in/",
+    image: adiyashFitness,
+  },
+  {
+    name: "Modern Ladies Parlour",
+    category: "Ladies parlour / Salon website",
+    url: "https://www.modernladiesparlor.in/",
+    image: modernLadiesParlour,
+  },
 ];
 
 export function Work() {
@@ -250,7 +310,8 @@ export function Work() {
       <div className={wrap}>
         <SectionHeading
           eyebrow="Our work"
-          title="Real Client Websites"
+          title="Turning Ideas Into Digital Experiences"
+          sub="Live websites we have built and launched for real local businesses."
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2">
           {clientWork.map((client) => (
@@ -276,8 +337,20 @@ export function Work() {
                   <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-brand">Client work</span>
                   <h3 className="mt-3 text-xl font-bold">{client.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{client.category}</p>
-                  <span className="mt-4 flex min-h-11 items-center gap-2 text-sm font-bold text-brand">
-                    Visit live website
+                  {client.description ? (
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{client.description}</p>
+                  ) : null}
+                  {client.features?.length ? (
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {client.features.map((f) => (
+                        <li key={f} className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  <span className="mt-auto flex min-h-11 items-center gap-2 pt-4 text-sm font-bold text-brand">
+                    View live website
                     <ExternalLink className="size-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -285,13 +358,24 @@ export function Work() {
             </li>
           ))}
         </ul>
-        <div className="mt-14">
-          <SectionHeading
-            eyebrow="Demo concepts"
-            title="Demo Websites We Can Build for You"
-            sub="These are demo concepts with made-up business names, shown to give you an idea. They are not client projects."
-          />
-        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Demo concepts. Intentionally kept in the codebase but no longer shown on the
+ * homepage — re-add `<DemoConcepts />` to routes/index.tsx to bring it back.
+ */
+export function DemoConcepts() {
+  return (
+    <section id="demos">
+      <div className={wrap}>
+        <SectionHeading
+          eyebrow="Demo concepts"
+          title="Demo Websites We Can Build for You"
+          sub="These are demo concepts with made-up business names, shown to give you an idea. They are not client projects."
+        />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {demos.map((d) => (
             <li key={d.name} className={cn(card, "overflow-hidden")}>
@@ -322,6 +406,49 @@ export function Work() {
                   Demo
                 </span>
               </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const industrySolutions: { icon: LucideIcon; name: string; items: string[] }[] = [
+  { icon: Store, name: "Retail Stores", items: ["Business website", "Product catalogue", "WhatsApp ordering", "Google Business optimisation"] },
+  { icon: UtensilsCrossed, name: "Restaurants", items: ["Restaurant website", "Digital menu", "Table booking", "Online enquiries"] },
+  { icon: Scissors, name: "Salons", items: ["Salon website", "Service catalogue", "Appointment booking", "WhatsApp integration"] },
+  { icon: GraduationCap, name: "Coaching Institutes", items: ["Institute website", "Admission enquiry forms", "Course information", "Student management"] },
+  { icon: Stethoscope, name: "Healthcare", items: ["Clinic website", "Doctor profiles", "Appointment enquiries", "Location and contact details"] },
+];
+
+export function IndustrySolutions() {
+  return (
+    <section id="solutions" className="bg-muted">
+      <div className={wrap}>
+        <SectionHeading
+          eyebrow="Solutions"
+          title="Digital Solutions Built for Your Industry"
+          sub="What your business actually gets, shaped around how your customers find and contact you."
+        />
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {industrySolutions.map((s) => (
+            <li key={s.name} className={cn(card, "flex flex-col p-6 transition-shadow hover:shadow-card")}>
+              <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-brand">
+                <s.icon className="size-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-lg font-bold leading-snug">{s.name}</h3>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                {s.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/" hash="audit" className={cn(btnOutline, "mt-6 w-full")}>
+                Get a free audit
+              </Link>
             </li>
           ))}
         </ul>

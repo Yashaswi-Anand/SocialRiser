@@ -13,7 +13,6 @@ const nav = [
   { hash: "industries", label: "Industries" },
   { hash: "work", label: "Our Work" },
   { hash: "about", label: "About" },
-  { hash: "studio", label: "Studio" },
   { hash: "blog", label: "Blog" },
   { hash: "contact", label: "Contact" },
 ] as const;
@@ -28,13 +27,6 @@ export function Logo({ reversed = false }: { reversed?: boolean }) {
 }
 
 function NavLink({ item, className, onClick }: { item: (typeof nav)[number]; className: string; onClick?: () => void }) {
-  if (item.hash === "studio") {
-    return (
-      <Link to="/studio" className={className} onClick={onClick}>
-        {item.label}
-      </Link>
-    );
-  }
   if (item.hash === "blog") {
     return (
       <Link to="/blog" className={className} onClick={onClick}>
@@ -97,12 +89,14 @@ export function Header() {
 }
 
 const footerServices = ["Website & App Development", "Google & Local SEO", "Digital Marketing", "Business Automation"];
+const footerIndustries = ["Retail Stores", "Restaurants", "Salons & Spas", "Coaching Institutes", "Healthcare"];
+// "Pricing" removed with the homepage pricing section — the anchor no longer exists.
 const quickLinks = [
   { hash: "top", label: "Home" },
-  { hash: "industries", label: "Industries" },
   { hash: "work", label: "Our Work" },
-  { hash: "pricing", label: "Pricing" },
+  { hash: "about", label: "About" },
   { hash: "faq", label: "FAQ" },
+  { hash: "audit", label: "Free Audit" },
 ];
 const socials = [
   { label: "Instagram", href: SOCIAL_LINKS.instagram, icon: Instagram },
@@ -116,7 +110,7 @@ export function Footer() {
   const socialCls = "flex size-11 items-center justify-center rounded-full bg-secondary-foreground/10";
   return (
     <footer className="bg-secondary text-secondary-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.1fr]">
         <div>
           <Logo reversed />
           <p className="mt-3 max-w-xs text-sm text-secondary-foreground/75">
@@ -152,6 +146,18 @@ export function Footer() {
           </ul>
         </div>
         <div>
+          <h2 className="font-display text-base font-bold">Industries</h2>
+          <ul className="mt-2 text-sm md:mt-4 md:space-y-2.5">
+            {footerIndustries.map((i) => (
+              <li key={i}>
+                <Link to="/" hash="industries" className={linkCls}>
+                  {i}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
           <h2 className="font-display text-base font-bold">Quick Links</h2>
           <ul className="mt-2 text-sm md:mt-4 md:space-y-2.5">
             {quickLinks.map((l) => (
@@ -164,6 +170,12 @@ export function Footer() {
             <li>
               <Link to="/blog" className={linkCls}>
                 Blog
+              </Link>
+            </li>
+            {/* Studio is no longer in the header nav, so the footer keeps /studio reachable. */}
+            <li>
+              <Link to="/studio" className={linkCls}>
+                Studio
               </Link>
             </li>
           </ul>
