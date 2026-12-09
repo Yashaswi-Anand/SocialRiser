@@ -89,7 +89,7 @@ export function Header() {
 }
 
 const footerServices = ["Website & App Development", "Google & Local SEO", "Digital Marketing", "Business Automation"];
-const footerIndustries = ["Retail Stores", "Restaurants", "Salons & Spas", "Coaching Institutes", "Healthcare"];
+const footerIndustries = ["Retail Stores", "Restaurants", "Salons & Spas", "Education", "Healthcare"];
 // "Pricing" removed with the homepage pricing section — the anchor no longer exists.
 const quickLinks = [
   { hash: "top", label: "Home" },

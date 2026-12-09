@@ -418,7 +418,7 @@ const industrySolutions: { icon: LucideIcon; name: string; items: string[] }[] =
   { icon: Store, name: "Retail Stores", items: ["Business website", "Product catalogue", "WhatsApp ordering", "Google Business optimisation"] },
   { icon: UtensilsCrossed, name: "Restaurants", items: ["Restaurant website", "Digital menu", "Table booking", "Online enquiries"] },
   { icon: Scissors, name: "Salons", items: ["Salon website", "Service catalogue", "Appointment booking", "WhatsApp integration"] },
-  { icon: GraduationCap, name: "Coaching Institutes", items: ["Institute website", "Admission enquiry forms", "Course information", "Student management"] },
+  { icon: GraduationCap, name: "Education", items: ["Institute website", "Admission enquiry forms", "Course information", "Student management"] },
   { icon: Stethoscope, name: "Healthcare", items: ["Clinic website", "Doctor profiles", "Appointment enquiries", "Location and contact details"] },
 ];
 
