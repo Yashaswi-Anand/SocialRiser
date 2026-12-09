@@ -210,7 +210,7 @@ export function Footer() {
               Privacy Policy
             </Link>
             <Link to="/terms" className={linkCls}>
-              Terms
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>
