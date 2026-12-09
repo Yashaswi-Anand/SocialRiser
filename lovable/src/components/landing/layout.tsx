@@ -13,6 +13,7 @@ const nav = [
   { hash: "industries", label: "Industries" },
   { hash: "work", label: "Our Work" },
   { hash: "about", label: "About" },
+  { hash: "studio", label: "Studio" },
   { hash: "blog", label: "Blog" },
   { hash: "contact", label: "Contact" },
 ] as const;
@@ -27,6 +28,14 @@ export function Logo({ reversed = false }: { reversed?: boolean }) {
 }
 
 function NavLink({ item, className, onClick }: { item: (typeof nav)[number]; className: string; onClick?: () => void }) {
+  // Studio and Blog are their own routes; everything else is a hash on the homepage.
+  if (item.hash === "studio") {
+    return (
+      <Link to="/studio" className={className} onClick={onClick}>
+        {item.label}
+      </Link>
+    );
+  }
   if (item.hash === "blog") {
     return (
       <Link to="/blog" className={className} onClick={onClick}>
@@ -172,7 +181,6 @@ export function Footer() {
                 Blog
               </Link>
             </li>
-            {/* Studio is no longer in the header nav, so the footer keeps /studio reachable. */}
             <li>
               <Link to="/studio" className={linkCls}>
                 Studio
