@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { CONTACT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import { FloatingWhatsApp, Footer, Header, MobileActionBar } from "./layout";
@@ -161,7 +162,7 @@ function Products() {
                   <ArrowUpRight className="size-5" aria-hidden="true" />
                 </a>
               ) : (
-                <a href="mailto:contact@socialriser.com" className={cn(btnOutline, "mt-7 w-full")}>
+                <a href={`mailto:${CONTACT_EMAIL}`} className={cn(btnOutline, "mt-7 w-full")}>
                   <Mail className="size-5" aria-hidden="true" />
                   Get notified
                 </a>
@@ -260,7 +261,7 @@ export function StudioPage() {
                 Explore the products
                 <ArrowRight className="size-5" aria-hidden="true" />
               </Link>
-              <a href="mailto:contact@socialriser.com" className={btnOutline}>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={btnOutline}>
                 <Mail className="size-5" aria-hidden="true" />
                 Get in touch
               </a>
