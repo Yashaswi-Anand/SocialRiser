@@ -37,5 +37,5 @@ use the editor.
 - The primary color is brand blue with white `text-primary-foreground`; blue text on light backgrounds uses `text-brand`; WhatsApp buttons alone use `bg-whatsapp` with `text-whatsapp-foreground`. Why: contrast, and green stays reserved for WhatsApp.
 - `Header`, `Footer`, `FloatingWhatsApp` (desktop) and `MobileActionBar` (phones; hides while `#audit` is on screen, pages pad their bottom for it) live in `src/components/landing/layout.tsx` and link to home sections with `<Link to="/" hash="...">`; text pages use `SimplePage`. Why: the same nav works from every route.
 - Contact details and social links are constants in `src/lib/site.ts`. Why: set in one place.
-- Photos are CDN assets referenced through `*.asset.json` pointers in `src/assets/`. Why: keeps media out of the repo.
+- Photos live as real files in `src/assets/` (downloaded from Lovable CDN 2026-12-09) so the static socialriser.com build is self-contained; `*.asset.json` pointers remain as provenance.
 - Keep the shared Logo component's light mark sourced from the favicon SVG and use its reversed SVG variant on dark backgrounds. Why: navigation and browser branding stay consistent without changing surrounding page colors.

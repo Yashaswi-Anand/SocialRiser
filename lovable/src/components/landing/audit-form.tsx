@@ -22,6 +22,7 @@ export function AuditForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sent, setSent] = useState<{ shopName: string; city: string } | null>(null);
+  const [fallback, setFallback] = useState<string | null>(null);
   const submit = useServerFn(submitAuditRequest);
   const mutation = useMutation({ mutationFn: submit });
 
@@ -43,6 +44,15 @@ export function AuditForm() {
     mutation.mutate(
       { data: values },
       {
+        onError: () => {
+          // Static hosting (socialriser.com) has no server function: hand the
+          // same details to WhatsApp instead of losing the lead.
+          setFallback(
+            waLink(
+              `Hi, I want a free Google visibility audit. Shop: ${parsed.data.shopName}, City: ${parsed.data.city}, Mobile: ${parsed.data.mobile}`,
+            ),
+          );
+        },
         onSuccess: () => {
           setSent({ shopName: parsed.data.shopName, city: parsed.data.city });
           setValues(empty);
@@ -125,8 +135,8 @@ export function AuditForm() {
               </div>
               {mutation.isError ? (
                 <p role="alert" className="mt-4 rounded-lg bg-destructive/10 p-3 text-sm font-semibold text-destructive">
-                  We could not save your request. Please try again or{" "}
-                  <a className="underline" href={waLink(WA_AUDIT_MESSAGE)} target="_blank" rel="noopener noreferrer">
+                  We could not save your request here. Please{" "}
+                  <a className="underline" href={fallback ?? waLink(WA_AUDIT_MESSAGE)} target="_blank" rel="noopener noreferrer">
                     message us on WhatsApp
                   </a>
                   .

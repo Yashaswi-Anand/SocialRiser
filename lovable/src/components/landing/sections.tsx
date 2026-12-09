@@ -15,14 +15,14 @@ import {
   XCircle,
 } from "lucide-react";
 
-import education from "@/assets/industries/education.jpg.asset.json";
-import fashion from "@/assets/industries/fashion.jpg.asset.json";
-import restaurant from "@/assets/industries/restaurant.jpg.asset.json";
-import retail from "@/assets/industries/retail.jpg.asset.json";
-import salon from "@/assets/industries/salon.jpg.asset.json";
-import localServices from "@/assets/industries/services.jpg.asset.json";
-import adiyashFitness from "@/assets/work/adiyash-fitness.webp.asset.json";
-import modernLadiesParlour from "@/assets/work/modern-ladies-parlour.webp.asset.json";
+import education from "@/assets/industries/education.jpg";
+import fashion from "@/assets/industries/fashion.jpg";
+import restaurant from "@/assets/industries/restaurant.jpg";
+import retail from "@/assets/industries/retail.jpg";
+import salon from "@/assets/industries/salon.jpg";
+import localServices from "@/assets/industries/services.jpg";
+import adiyashFitness from "@/assets/work/adiyash-fitness.webp";
+import modernLadiesParlour from "@/assets/work/modern-ladies-parlour.webp";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
@@ -32,12 +32,12 @@ const wrap = "mx-auto max-w-6xl px-4 py-16 sm:py-20";
 const card = "rounded-2xl border border-border bg-card";
 
 const industries = [
-  { name: "Retail & Stores", text: "Show your products and get found by nearby shoppers.", img: retail.url, alt: "Inside a neatly stocked retail store" },
-  { name: "Restaurants & Cafes", text: "Menu, location and table enquiries in one place.", img: restaurant.url, alt: "Food and coffee on a cafe table" },
-  { name: "Salons & Spas", text: "Make it easy to see services and book a slot.", img: salon.url, alt: "Styling chairs in a modern salon" },
-  { name: "Fashion & Clothing", text: "An online catalogue for your latest collection.", img: fashion.url, alt: "Clothing racks in a boutique" },
-  { name: "Education", text: "Courses, batches and admission enquiries online.", img: education.url, alt: "Students in a small classroom" },
-  { name: "Local Services", text: "Get calls from people searching in your area.", img: localServices.url, alt: "An electrician working on a switchboard" },
+  { name: "Retail & Stores", text: "Show your products and get found by nearby shoppers.", img: retail, alt: "Inside a neatly stocked retail store" },
+  { name: "Restaurants & Cafes", text: "Menu, location and table enquiries in one place.", img: restaurant, alt: "Food and coffee on a cafe table" },
+  { name: "Salons & Spas", text: "Make it easy to see services and book a slot.", img: salon, alt: "Styling chairs in a modern salon" },
+  { name: "Fashion & Clothing", text: "An online catalogue for your latest collection.", img: fashion, alt: "Clothing racks in a boutique" },
+  { name: "Education", text: "Courses, batches and admission enquiries online.", img: education, alt: "Students in a small classroom" },
+  { name: "Local Services", text: "Get calls from people searching in your area.", img: localServices, alt: "An electrician working on a switchboard" },
 ];
 
 export function Industries() {
@@ -240,8 +240,8 @@ const demos = [
 ];
 
 const clientWork = [
-  { name: "Adiyash Fitness", category: "Fitness / Gym website", url: "https://www.adiyashfitness.in/", image: adiyashFitness.url },
-  { name: "Modern Ladies Parlour", category: "Ladies parlour / Salon website", url: "https://www.modernladiesparlor.in/", image: modernLadiesParlour.url },
+  { name: "Adiyash Fitness", category: "Fitness / Gym website", url: "https://www.adiyashfitness.in/", image: adiyashFitness },
+  { name: "Modern Ladies Parlour", category: "Ladies parlour / Salon website", url: "https://www.modernladiesparlor.in/", image: modernLadiesParlour },
 ];
 
 export function Work() {

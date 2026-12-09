@@ -14,5 +14,20 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Static prerender so socialriser.com (Hostinger, deploy branch) can serve
+    // the site without a Node server. Lovable hosting ignores the extra HTML.
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+      autoStaticPathsDiscovery: true,
+      failOnError: true,
+    },
+    pages: [
+      { path: "/" },
+      { path: "/studio" },
+      { path: "/blog" },
+      { path: "/privacy" },
+      { path: "/terms" },
+    ],
   },
 });

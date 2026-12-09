@@ -1,9 +1,14 @@
 name: Build and publish static site
 
 # Hostinger's Git integration only clones a branch — it never runs a build.
-# So this workflow builds the site and pushes the contents of out/ to a
+# So this workflow builds the site and pushes the static output to a
 # dedicated `deploy` branch, where index.html sits at the branch root.
 # Point Hostinger's Git deployment at `deploy` instead of `master`.
+#
+# The live site is the Lovable app in lovable/ (prerendered to static HTML).
+# The old Next.js studio site remains at repo root for rollback: to restore
+# it, revert this workflow to `npm ci && npm run build` publishing out/
+# (see tag pre-lovable-live).
 
 on:
   push:
@@ -25,26 +30,26 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
-        run: npm ci
+        working-directory: lovable
+        run: bun install --frozen-lockfile
 
       - name: Build static export
-        run: npm run build
+        working-directory: lovable
+        run: bun run build
 
       - name: Fail if the export is empty
-        run: test -f out/index.html && test -f out/.htaccess
+        run: test -f lovable/.output/public/index.html && test -f lovable/.output/public/.htaccess && grep -q "Turn Your Local Business" lovable/.output/public/index.html
 
-      - name: Push out/ to the deploy branch
-        working-directory: out
+      - name: Push static output to the deploy branch
+        working-directory: lovable/.output/public
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          rm -f _headers
           git init -b deploy
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
