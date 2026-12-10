@@ -105,7 +105,6 @@ const quickLinks = [
   { hash: "work", label: "Our Work" },
   { hash: "about", label: "About" },
   { hash: "faq", label: "FAQ" },
-  { hash: "audit", label: "Free Audit" },
 ];
 const socials = [
   { label: "Instagram", href: SOCIAL_LINKS.instagram, icon: Instagram },
@@ -176,6 +175,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/free-audit" className={linkCls}>
+                Free Audit
+              </Link>
+            </li>
             <li>
               <Link to="/blog" className={linkCls}>
                 Blog

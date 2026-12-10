@@ -24,6 +24,7 @@ export default defineConfig({
     },
     pages: [
       { path: "/" },
+      { path: "/free-audit" },
       { path: "/studio" },
       { path: "/blog" },
       { path: "/privacy" },
